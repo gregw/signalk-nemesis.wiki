@@ -1,0 +1,140 @@
+How to work on the plugin: run it on a scratch Signal K server, feed it the recorded race, and run the tests.
+
+The plugin has no runtime dependencies, so a checkout can be loaded by a server as it is:
+the server finds plugins and webapps in `<config dir>/node_modules/` by their
+`signalk-node-server-plugin` and `signalk-webapp` keywords (signalk-server
+`src/modules.ts`, `modulesWithKeyword`). A plain symlink is enough; no `npm` is needed in
+the server's config directory.
+
+The recipe below was checked with signalk-server 2.30.0 on Node 22.22.2 (the HALPI2
+versions), from an empty config directory.
+
+## 1. A scratch server with its own config directory (recommended)
+
+This keeps your real `~/.signalk` untouched. Pick any directory, here `~/sk-dev`:
+
+```text
+mkdir -p ~/sk-dev/server ~/sk-dev/config/node_modules ~/sk-dev/config/plugin-config-data
+cd ~/sk-dev/server
+npm init -y
+npm install signalk-server@2.30.0
+ln -s ~/src/signalk-nemesis ~/sk-dev/config/node_modules/signalk-nemesis
+```
+
+In this layout npm puts the server's bundled plugins in `~/sk-dev/server/node_modules/@signalk/`,
+where the server does not look (it scans `<config dir>/node_modules/` and its own
+`node_modules/`, signalk-server `src/modules.ts` `getModulePaths`). Link any you need, e.g. the
+resources provider for waypoints such as the `nemesis` fallback:
+
+```text
+mkdir -p ~/sk-dev/config/node_modules/@signalk
+ln -s ~/sk-dev/server/node_modules/@signalk/resources-provider ~/sk-dev/config/node_modules/@signalk/
+```
+
+Enable the plugin before the first start (or do it later in the admin UI, see step 2):
+
+```text
+echo '{"enabled":true,"configuration":{}}' \
+  > ~/sk-dev/config/plugin-config-data/signalk-nemesis.json
+```
+
+Start the server on a port of your choice, with that config directory:
+
+```text
+cd ~/sk-dev/server
+PORT=3399 npx signalk-server -c ~/sk-dev/config
+```
+
+To run on exactly the boat's Node version: `PORT=3399 npx -y -p node@22.22.2 node
+node_modules/.bin/signalk-server -c ~/sk-dev/config`.
+
+A fresh config has security off (the data feed in step 3 also works with it on). An
+`EADDRINUSE :::10110` message only means another server already owns the NMEA 0183 TCP port;
+it is harmless here.
+
+## 2. Check it loaded
+
+- Admin UI: <http://localhost:3399/admin/>, **Server > Plugin Config > Nemesis Delta**.
+  Enable it there if you skipped the config file, and set the options (see [Configuration](Configuration)).
+- Webapp: <http://localhost:3399/signalk-nemesis/> (also listed under **Webapps**).
+- API: <http://localhost:3399/signalk/v1/api/nemesis/snapshot> returns JSON.
+
+## 3. Feed it the recorded race
+
+With no boats around, feed the seeded AIS simulation of the Gold Coast 2026 race (our boat
+is Kanreki, MMSI 503029690; the other boats get made-up MMSIs) into the server over its
+WebSocket:
+
+```text
+cd ~/src/signalk-nemesis
+node test/sim/live-feed.js --url ws://127.0.0.1:3399 --hours 6 --live
+```
+
+`--hours 6` puts "now" 6 hours into the race; that history is sent at once, then `--live`
+keeps sending in real time (Ctrl-C stops it). It sends the boat names, our own position
+and the finish as an NMEA RMB next waypoint, but no start time: set one on the TCF tab
+(**Now**, or a date and time) or run signalk-racer alongside.
+
+With security on, add `--user <name>` (a user with read/write or admin permission). It
+prompts for the password, logs in and sends with that token; the password can also be piped
+in (`echo pw | node test/sim/live-feed.js ... --user admin`). Without it a secured server
+silently drops the data. Only feed a test server: the feed sends our own position and a next
+waypoint, which on a boat would mix with the real instruments.
+
+## 4. Edit, reload, repeat
+
+- Changes under `public/` (the webapp) need only a browser reload with cache bypass
+  (Ctrl+Shift+R).
+- Changes to `index.js` or `lib/` need a server restart (Ctrl-C and start it again). The
+  plugin's state (nemesis list, TCFs, start time override, 5 days of track history) is kept
+  in `~/sk-dev/config/plugin-config-data/signalk-nemesis/` and survives restarts; delete that
+  directory to start clean.
+
+## Using an existing local server instead
+
+The same symlink works in an existing server's config directory, typically `~/.signalk`:
+
+```text
+ln -s ~/src/signalk-nemesis ~/.signalk/node_modules/signalk-nemesis
+```
+
+then restart the server and enable the plugin in the admin UI. Caveats:
+
+- Don't run `npm install` or `npm link` there for this. The link is not in
+  `~/.signalk/package.json`, so an npm run in that directory (including installing or
+  updating any plugin from the Appstore) can remove it as extraneous: checked with a copied
+  (unpacked) plugin, which npm 10 removed; a symlink is expected to go the same way. Look
+  with `readlink -f ~/.signalk/node_modules/signalk-nemesis` and recreate it if gone.
+- With security on, feed with `--user` (step 3), and the webapp asks you to log in (the
+  "login needed" link goes to the server's login page).
+
+## Without a Signal K server
+
+A stand-in server runs the plugin on the simulated race and serves the webapp, for quick UI
+work:
+
+```text
+node test/sim/dev-server.js 3300 6     # port, hours into the race
+```
+
+then open <http://127.0.0.1:3300/signalk-nemesis/>.
+
+## Tests
+
+```text
+npm test                  # unit and end-to-end replay tests (node:test)
+npm run test:browser      # webapp in headless Chromium (Playwright)
+npm run test:node22       # both, on Node 22.22.2
+```
+
+The first browser run on a machine needs `npm install` in the checkout and
+`npx playwright install chromium`. `npm run format` applies the code style.
+
+## Generated images
+
+```text
+npm run icon                   # the icon, public/assets/signalk-nemesis*.{svg,png}
+node tools/readme-shots.js 6   # the README screenshots, docs/screenshots/, 6 hours into the race
+```
+
+Both render in headless Chromium, so they need Playwright installed as for the browser tests.

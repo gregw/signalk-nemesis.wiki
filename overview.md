@@ -72,7 +72,10 @@ The user picks what "up" means; it drives the vector plot rotation, the map rota
 | Course | bearing from us to our next mark of the course (decided 2026-10-16) | done |
 | COG | our COG (called Course before 2026-10-16) | done |
 | North | true north | done |
-| Wind | true wind direction | needs wind data; disabled in prototype |
+| Upwind | our true wind direction (TWD, where it blows from), smoothed | done (decided 2026-10-21) |
+| Downwind | the opposite of Upwind | done (decided 2026-10-21) |
+
+Upwind and Downwind are two choices picked by hand (decided 2026-10-21, rather than one Wind frame flipping by leg). TWD is our own `environment.wind.directionTrue`, a circular mean of the readings over `windSmoothSeconds` (default 120, decided 2026-10-21). It is kept with each own sample and each report's copy of our state, so a report is measured against the wind at its time. With no wind reading in the window there is no TWD: the frames say "no wind" and show nothing. Geo draws a wind ladder whenever TWD is known, in any frame, unless its Wind box is unticked (decided 2026-10-21; on by default, remembered per screen): rungs across the wind, one through us, about 12 across the view along the wind axis, the step rounded to 1, 2 or 5 x 10^n nm. Labels are nm toward the wind (+ = upwind), or downwind with Up = Downwind. With Up = Upwind or Downwind the rungs are level; in other frames they lie at the wind's angle.
 
 The waypoint must come from a single `waypoint()` seam. The prototype has `waypoint(){ return FINISH; }`; the plugin reads the active course next point (Course API or NMEA), then the first found of the waypoint resources named in the configuration (default `nemesis`). Every named waypoint found can also be picked by hand as Up, per screen (decided 2026-10-16). With none, there is no waypoint and the waypoint based values are not shown (decided 2026-10-16: no fixed lat/lon fallback).
 
@@ -82,7 +85,7 @@ The waypoint must come from a single `waypoint()` seam. The prototype has `waypo
 - Course: as Waypoint, toward the boat's own next mark of the course (below).
 - COG: `SOG x cos(COG_boat - COG_us)`, with our COG taken at their report time.
 - North: `SOG x cos(COG)`.
-- Wind: `SOG x cos(COG - TWD)` (to do).
+- Upwind: `SOG x cos(COG - TWD)`, with our smoothed TWD at their report time. Downwind: the same toward `TWD + 180`.
 - Relative mode shows the boat's VMG minus ours at the same time.
 
 ### 3.3 Lead toward Up (+ = they are ahead)
@@ -91,6 +94,7 @@ The waypoint must come from a single `waypoint()` seam. The prototype has `waypo
 - Course: `DTF_us - DTF_boat`, each boat's own distance to finish along the course.
 - COG: the displacement from us to them projected on our COG.
 - North: the northward displacement.
+- Upwind / Downwind: the displacement from us to them projected on the frame's direction (our TWD at their report time, or its opposite).
 
 ### 3.3a The course (Up = Course)
 
@@ -172,6 +176,7 @@ Plain JS with no framework, built for phones and tablets first.
 - **TCF tab:** a TCF entry box per boat, then Should, Actual and Net (Net coloured), sorted by Net.
 - **Geo tab:**
   - Web Mercator, rotated to Up, with the waypoint marker. Basemaps are White, OSM, and Sea (Esri Ocean base plus the OpenSeaMap seamark overlay).
+  - Overlays, each behind a tick box that is on by default and remembered per screen (decided 2026-10-21): **Course**, the Course tab's marks joined by a dashed line, whatever Up is (with Up = Course our next mark is the strong one; unticked, Up = Course still shows that mark); **Wind**, the wind ladder (3.1). A box is greyed out when there is no course or no TWD.
   - Pan with one finger or the mouse; zoom with pinch or the wheel. A gesture in Relative mode switches to Absolute.
   - Tapping a boat selects it; tapping water clears the selection.
 - **Selection:** tapping a boat shows a compact popup with a close button that keeps the highlight. Any other tap clears the highlight.

@@ -12,7 +12,7 @@ The plugin's REST endpoints and PUT handlers, what it reads from Signal K, and w
   `{marks: [{name, waypointId?, lat?, lon?}]}` or `{routeId}`. As REST: `PUT /signalk/v1/api/vessels/self/navigation/racing/nemesis/setTcf`
   with body `{"value": {...}}`.
 - **Consumed:** other vessels' AIS position, COG, SOG and name; our position, COG, SOG,
-  heading; the Course API and waypoint/route resources; NMEA next point
+  heading; our true wind direction (`environment.wind.directionTrue`, for Upwind and Downwind); the Course API and waypoint/route resources; NMEA next point
   (`navigation.courseRhumbline|courseGreatCircle.nextPoint.*`); signalk-racer's
   `navigation.racing.startTime`; our vessel name (to find our own CYCA entry).
 - **Fetched (only with a CYCA race picked):** `https://feeds.cycaracing.com/v2/...`, the

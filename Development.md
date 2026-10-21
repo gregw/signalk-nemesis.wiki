@@ -71,7 +71,7 @@ node test/sim/live-feed.js --url ws://127.0.0.1:3399 --hours 6 --live
 ```
 
 `--hours 6` puts "now" 6 hours into the race; that history is sent at once, then `--live`
-keeps sending in real time (Ctrl-C stops it). It sends the boat names, our own position
+keeps sending in real time (Ctrl-C stops it). It sends the boat names, our own position, a made-up true wind direction (the recording has none)
 and the finish as an NMEA RMB next waypoint, but no start time: set one on the TCF tab
 (**Now**, or a date and time) or run signalk-racer alongside.
 

@@ -10,6 +10,7 @@ Every plugin option, set in the admin UI under **Server > Plugin Config > Nemesi
 | `maxReportsPerBoat`        | Hard cap per boat                                                               | 5000           |
 | `maxBoats`                 | Hard cap on boats tracked                                                       | 500            |
 | `ownSampleSeconds`         | Minimum interval between stored own-boat samples                                | 1              |
+| `windSmoothSeconds`        | Up = Upwind and Downwind: our true wind direction is a circular mean over this long | 120 (2 min)  |
 | `tcfVmgSeconds`            | TCF Should: VMG to the waypoint smoothed over this long                         | 600 (10 min)   |
 | `maxRaceHours`             | Ignore a start time older than this                                             | 96             |
 | `waypointOrder`            | Next waypoint: `course,nmea` (Course API first) or `nmea,course`                | `course,nmea`  |

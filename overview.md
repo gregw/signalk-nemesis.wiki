@@ -117,6 +117,7 @@ The course is set on the webapp's Course tab (decided 2026-10-20) and kept by th
 ### 3.6 Handicap (TCF, time-on-time)
 
 - Each boat has a TCF (default 1.000), entered by the user and persisted server-side, keyed by MMSI or name.
+- With a CYCA race (or a recording of one) picked, the TCF tab offers the race's IRC TCFs from the CYCA results (feed `/v2/races/<id>/categories/<IRC id>/results/at/live`), confirmed then set in one go (added 2026-10-22). Ours goes on us; a linked entry on its AIS boat; any other on its CYCA boat and an AIS boat of the same name.
 - Elapsed time `E` is measured from race start (prototype: the first sample). Corrected time `C = E x TCF`.
 - **Should** (nm the boat must be ahead to be level on corrected time, if the race ended at its report; decided 2026-10-15, replacing a distance-from-start form that was too hard on complex courses and mixed many speeds): the time owed over the elapsed time, as a distance at the VMG of the boat that would be trailing at the finish.
   - It owes us (`TCF_boat > TCF_us`): `dt = E x (TCF_boat / TCF_us - 1)`, `Should = + VMG_us x dt` (it must be ahead).
@@ -173,7 +174,7 @@ Plain JS with no framework, built for phones and tablets first.
   - Strip charts put the newest point on the left, taper with age, and draw a dot plus the value above the latest point.
   - Each chart is centred on its own data, but every chart in a column shares one window height, shown in the column header.
 - **Vectors tab:** see 3.7. Boat-hull icons point along velocity; ours is the special dark hull.
-- **TCF tab:** a TCF entry box per boat, then Should, Actual and Net (Net coloured), sorted by Net.
+- **TCF tab:** a TCF entry box per boat, then DTF (along the course to its last mark), Should, Actual and Net (Net coloured), sorted by Net.
 - **Geo tab:**
   - Web Mercator, rotated to Up, with the waypoint marker. Basemaps are White, OSM, and Sea (Esri Ocean base plus the OpenSeaMap seamark overlay).
   - Overlays, each behind a tick box that is on by default and remembered per screen (decided 2026-10-21): **Course**, the Course tab's marks joined by a dashed line, whatever Up is (with Up = Course our next mark is the strong one; unticked, Up = Course still shows that mark); **Wind**, the wind ladder (3.1). A box is greyed out when there is no course or no TWD.

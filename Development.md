@@ -138,3 +138,86 @@ node tools/readme-shots.js 6   # the README screenshots, docs/screenshots/, 6 ho
 ```
 
 Both render in headless Chromium, so they need Playwright installed as for the browser tests.
+
+## Adding a data source
+
+For contributors adding a position source, such as YB Tracking read directly or a satellite
+AIS subscription. Please talk to Greg before writing much code (see the end of this section).
+
+### What every source does
+
+A source adapter turns its feed into normalised reports and hands them to the plugin
+(brief section 4, `wiki/overview.md`):
+
+```text
+{boatId, t, lat, lon, cogRad, sogMs, src}
+```
+
+- SI units: `t` in ms since the epoch (the fix time, not the time it was received), `lat` and
+  `lon` in degrees, `cogRad` in radians true, `sogMs` in m/s. Unknown COG or SOG is `null`.
+- `src` names the source. Anything other than `'ais'` is drawn as a tracker fix (hollow,
+  `public/draw.js` `isTracker`) and does not count for Show = AIS in range.
+- `boatId` is the MMSI string for AIS. A source without MMSIs uses its own prefix, as CYCA uses
+  `cyca:<entryId>`.
+- The adapter never throws into the plugin: a failed poll is recorded and retried. One request
+  chain at a time, and no blocking work.
+- The adapter drops fixes timed more than 2 minutes in the future (as `lib/cyca-adapter.js`
+  does; the plugin does not check). Late fixes are fine: the track store inserts them in time
+  order (`lib/track-store.js`).
+
+Everything after the adapter (track store, VMG, lead, TCF, snapshot, drawing) is independent
+of the source. `lib/ais-adapter.js` and `lib/cyca-adapter.js` are the two examples.
+
+### What is CYCA specific today
+
+The second source, the CYCA tracker, was written for CYCA alone. Around its adapter are:
+
+- `lib/cyca-races.js` and `lib/cyca-state.js`: the race list and the selected race, kept on disk.
+- `lib/cyca-match.js` and `lib/cyca-mapping.js`: suggesting the AIS boat for each tracker boat.
+  Links are kept by name, across races.
+- `lib/cyca-merge.js`: a linked tracker boat shows as its AIS boat, its fixes filling only the
+  gaps of more than 10 minutes either side of an AIS report.
+- `lib/cyca-backfill.js`: nemesis boats' tracks filled from the tracker over the display period.
+- The wiring in `index.js`, the `/cyca` endpoints and PUT handlers ([Interfaces](Interfaces)), and
+  the CYCA tab (`public/tab-cyca.js`). Several places test for the `cyca:` prefix.
+
+### YB Tracking directly
+
+YB is a tracker like CYCA's (the CYCA feed carries YB fixes), so it needs the same race
+picker, linking, merge and backfill. Please don't add a second copy of the `cyca-*` files. The
+better change is to turn that layer into a general tracker layer with CYCA and YB as two
+providers. That refactor should be agreed first.
+
+Useful already: `test/sim/yb-kml.js` reads a YB race KML (`https://yb.tl/<raceKey>.kml`), and
+was checked against a boat's own log for the 2026 Tollgate Islands race: `<when>` is the fix
+time. Unlike CYCA, YB gives real fix times, not 10 minute slots.
+
+### Satellite AIS
+
+Satellite AIS boats have MMSIs, so no linking is needed, but:
+
+- **Same boat, two sources.** Terrestrial and satellite fixes share the MMSI. Give satellite
+  reports their own `src` (e.g. `'sat-ais'`) so they draw as tracker fixes and do not count
+  as in range. Decide what happens when both have the same transmission a few seconds apart:
+  near duplicates make the change in distance between reports noisy.
+- **Not through Signal K vessel contexts.** A separate plugin writing satellite positions into
+  `vessels.urn:mrn:imo:mmsi:<MMSI>` would be read by `lib/ais-adapter.js` as terrestrial AIS,
+  and would put other vessels' data into the server's data model. Fetch it in a Nemesis source
+  adapter instead.
+- **Cost.** A paid feed needs a deliberate poll rate, a limit to the boats or area asked for,
+  and an API key in the plugin config (not in the repository or the logs).
+- **Latency.** Satellite fixes can arrive many minutes after their time. Stamp them with the fix
+  time; staleness then shows them correctly.
+
+### Testing
+
+Every change comes with tests (`npm test`, and `npm run test:browser` for the webapp). Use the
+recorded races: `test/sim/cyca-sim.js` serves a fake CYCA feed from the Gold Coast 2026 tracks,
+and `test/plugin-cyca-replay.test.js` runs the plugin on it end to end with the AIS simulator.
+A new source should have a fake feed of the same kind and a replay test like it.
+
+### Before you start
+
+Open an issue or contact Greg with what you plan: the source, how boats are identified, how
+its fixes merge with AIS, and the configuration it needs. The tracker-layer refactor in
+particular is easier to agree up front than to review afterwards.

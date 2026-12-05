@@ -97,7 +97,10 @@ node test/sim/live-feed.js --log0183 <log file or folder> --at 2026-12-05T06:00+
 `--at` is the recorded time that becomes now (or `--hours N` after the log's first sentence;
 by default its start). The history up to then is sent as fast as the server takes it once
 it connects, then `--live` carries on in real time. Line times and the time and date fields
-of RMC, GGA, GLL and ZDA are shifted to the present. `--tcp-port` changes the port. Nothing
+of RMC, GGA, GLL and ZDA are shifted to the present, and each sentence goes behind a tag
+block with its shifted time (`\c:<epoch ms>*hh\`): the server stamps sentences without a
+time (AIS, VTG, HDG, wind) on arrival, so without it the whole history would land at about
+now. `--no-tags` sends the sentences as recorded. `--tcp-port` changes the port. Nothing
 goes over the WebSocket, so security does not matter. As with the race feed, only play it
 into a test server: it becomes our own position.
 

@@ -81,6 +81,26 @@ in (`echo pw | node test/sim/live-feed.js ... --user admin`). Without it a secur
 silently drops the data. Only feed a test server: the feed sends our own position and a next
 waypoint, which on a boat would mix with the real instruments.
 
+### A raw NMEA 0183 log, as the boat's TCP feed
+
+`--log0183` plays a signalk-server raw log of NMEA 0183 (the `skserver-raw_*.log` files a
+server writes with logging on; a file or the folder holding them) the way the boat's
+instruments served it. The tool listens on a TCP port and the server connects to it as an
+ordinary data connection, so the server parses the sentences just as it did on the boat.
+Add the connection once (admin UI **Server > Data Connections > Add**: input type NMEA 0183,
+source TCP client, host 127.0.0.1, port 10111), then:
+
+```text
+node test/sim/live-feed.js --log0183 <log file or folder> --at 2026-12-05T06:00+11:00 --live
+```
+
+`--at` is the recorded time that becomes now (or `--hours N` after the log's first sentence;
+by default its start). The history up to then is sent as fast as the server takes it once
+it connects, then `--live` carries on in real time. Line times and the time and date fields
+of RMC, GGA, GLL and ZDA are shifted to the present. `--tcp-port` changes the port. Nothing
+goes over the WebSocket, so security does not matter. As with the race feed, only play it
+into a test server: it becomes our own position.
+
 ## 4. Edit, reload, repeat
 
 - Changes under `public/` (the webapp) need only a browser reload with cache bypass

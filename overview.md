@@ -174,7 +174,7 @@ Plain JS with no framework, built for phones and tablets first.
   - Each row has a boat icon (tap to toggle nemesis, highlighted when a nemesis), the name over SOG/COG, and two strip charts: VMG toward Up, and lead toward Up.
   - Strip charts put the newest point on the left, taper with age, and draw a dot plus the value above the latest point.
   - Each chart is centred on its own data, but every chart in a column shares one window height, shown in the column header.
-  - Limit chart ranges (Setup, Data, on by default, decided 2026-12-06): lead (Boats) and Net (TCF) columns at most 5 nm high per 60 minutes of period, VMG and SOG at most 10 kn; a chart whose data spans more is centred on its latest value and clipped. A bad report then cannot flatten every chart in the column.
+  - Limit chart ranges (Setup, Data, on by default, decided 2026-12-06): lead (Boats) and Net (TCF) columns at most 5 nm high per 60 minutes of period, VMG and SOG at most 10 kn; a chart whose data spans more is centred on its latest value and clipped. A bad report then cannot flatten every chart in the column. With rows twice as tall (a chart tapped twice, Boats or TCF) the limits double. On TCF a tapped Net chart steps: TCF, DTF and Expected/Actual hidden for wider charts, then rows twice as tall, then back (decided 2026-12-06).
 - **Vectors tab:** see 3.7. Boat-hull icons point along velocity; ours is the special dark hull. With another boat selected only it and we are drawn, ours at its report times (decided 2026-12-06).
 - **TCF tab:** a TCF entry box per boat (its next mark under the name), then DTF (along the course to its last mark), Should over Actual, and Net (Net coloured); sorted by Net, or by any heading.
 - **Chart tab** (was Geo):

@@ -4,7 +4,7 @@ Across the top: **Mode** (Absolute, or Relative to us), **Up** (what the charts 
 
 ## Boats
 
-Tap a boat's icon to mark or unmark it as a nemesis. Tap a name for details. 'Show' picks which boats appear on every view: Nemeses, Sailing, All, AIS in range (an AIS report within the 'Stale after' time; a tracker fix does not count) or None (just us). Each row has two strip charts over the period, newest on the right: VMG toward Up, and lead toward Up (how far ahead of us they are; + = they are ahead). In Relative mode VMG is theirs minus ours, so + = they are faster. Every chart in a column shares one height, shown under the column title, but each is centred on its own data.
+Tap a boat's icon to mark or unmark it as a nemesis. Tap a name for details; the boat stays selected (highlighted) on every tab until you tap elsewhere. 'Show' picks which boats appear on every view: Nemeses, Sailing, All, AIS in range (an AIS report within the 'Stale after' time; a tracker fix does not count) or None (just us). Each row has two strip charts over the period, newest on the right: VMG toward Up, and lead toward Up (how far ahead of us they are; + = they are ahead). In Relative mode VMG is theirs minus ours, so + = they are faster. Every chart in a column shares one height, shown under the column title, but each is centred on its own data.
 
 ## TCF
 

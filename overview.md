@@ -166,7 +166,7 @@ The course is set on the webapp's Course tab (decided 2026-10-20) and kept by th
 
 Plain JS with no framework, built for phones and tablets first.
 
-- **Top bar (decided 2026-12-06):** the title, with a ? link to the wiki, and the Time button on one line; Show, Up and Mode as unlabelled dropdowns below (one line on a wide screen). The Time popup opens at the top of the page with race time (slider, ‹ Live ›) and Period. Tabs: Boats, TCF, Vectors, Chart (named Geo until 2026-12-06), and a gear for Setup (Course, CYCA, Data: Stale after, Clear history, Clear all TCFs, Export review page). The selected boat is kept across tabs.
+- **Top bar (decided 2026-12-06):** the title, with a ? link to the wiki, and the Time button on one line; Show, Up and Mode as unlabelled dropdowns below (one line on a wide screen). The Time popup opens at the top of the page with race time (slider, ‹ Live ›) and Period. Tabs: Boats, TCF, Vectors, Chart (named Geo until 2026-12-06), and a gear for Setup (Course, CYCA, Data: Stale after, Clear history, Clear all TCFs, Export review page; About: version and links). The selected boat is kept across tabs.
 - **Tabs, in this order:** Boats, TCF, Vectors, Chart (TCF moved second, decided 2026-10-15). The app opens on Boats.
 - **Boats tab:**
   - Sort by tapping a heading: Boat cycles name, SOG, COG and range, then reversed; VMG; Lead. Tapping a strip chart widens its column, then doubles the row height, then goes back.

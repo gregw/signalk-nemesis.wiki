@@ -166,8 +166,8 @@ The course is set on the webapp's Course tab (decided 2026-10-20) and kept by th
 
 Plain JS with no framework, built for phones and tablets first.
 
-- **Top bar (decided 2026-12-06):** the title, with a ? link to the wiki, and the Time button on one line; Show, Up and Mode as unlabelled dropdowns below (one line on a wide screen). The Time popup opens at the top of the page with race time (slider, ‹ Live ›) and Period. Tabs: Boats, TCF, Vectors, Geo, and a gear for Setup (Course, CYCA, Data: Stale after, Clear history, Clear all TCFs, Export review page). The selected boat is kept across tabs.
-- **Tabs, in this order:** Boats, TCF, Vectors, Geo (TCF moved second, decided 2026-10-15). The app opens on Boats.
+- **Top bar (decided 2026-12-06):** the title, with a ? link to the wiki, and the Time button on one line; Show, Up and Mode as unlabelled dropdowns below (one line on a wide screen). The Time popup opens at the top of the page with race time (slider, ‹ Live ›) and Period. Tabs: Boats, TCF, Vectors, Chart (named Geo until 2026-12-06), and a gear for Setup (Course, CYCA, Data: Stale after, Clear history, Clear all TCFs, Export review page). The selected boat is kept across tabs.
+- **Tabs, in this order:** Boats, TCF, Vectors, Chart (TCF moved second, decided 2026-10-15). The app opens on Boats.
 - **Boats tab:**
   - Sort by tapping a heading: Boat cycles name, SOG, COG and range, then reversed; VMG; Lead. Tapping a strip chart widens its column, then doubles the row height, then goes back.
   - Each row has a boat icon (tap to toggle nemesis, highlighted when a nemesis), the name over SOG/COG, and two strip charts: VMG toward Up, and lead toward Up.
@@ -175,7 +175,7 @@ Plain JS with no framework, built for phones and tablets first.
   - Each chart is centred on its own data, but every chart in a column shares one window height, shown in the column header.
 - **Vectors tab:** see 3.7. Boat-hull icons point along velocity; ours is the special dark hull.
 - **TCF tab:** a TCF entry box per boat (its next mark under the name), then DTF (along the course to its last mark), Should over Actual, and Net (Net coloured); sorted by Net, or by any heading.
-- **Geo tab:**
+- **Chart tab** (was Geo):
   - Web Mercator, rotated to Up, with the waypoint marker. Basemaps are White, OSM, and Sea (Esri Ocean base plus the OpenSeaMap seamark overlay).
   - Overlays, each behind a tick box that is on by default and remembered per screen (decided 2026-10-21): **Course**, the Course tab's marks joined by a dashed line, whatever Up is (with Up = Course our next mark is the strong one; unticked, Up = Course still shows that mark); **Wind**, the wind ladder (3.1). A box is greyed out when there is no course or no TWD.
   - Pan with one finger or the mouse; zoom with pinch or the wheel. A gesture in Relative mode switches to Absolute.

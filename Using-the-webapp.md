@@ -1,6 +1,6 @@
 How to use the Nemesis Delta webapp, tab by tab. The **?** beside the title links here.
 
-Across the top: the **time** button (live or looking back, and the period the charts cover; it opens a popup at the top of the page, × closes it), then **Show** (which boats appear on every tab), **Up** (what the charts measure toward: ↑ Waypoint, Course, COG, North, Upwind or Downwind) and **Mode** (Absolute, or Relative to us). Boats, TCF, Vectors and Geo are for racing; the ⚙ tab, Setup, holds Course, CYCA and Data, set up before the race.
+Across the top: the **time** button (live or looking back, and the period the charts cover; it opens a popup at the top of the page, × closes it), then **Show** (which boats appear on every tab), **Up** (what the charts measure toward: ↑ Waypoint, Course, COG, North, Upwind or Downwind) and **Mode** (Absolute, or Relative to us). Boats, TCF, Vectors and Chart are for racing; the ⚙ tab, Setup, holds Course, CYCA and Data, set up before the race.
 
 A boat tapped on any tab stays selected (highlighted) on every tab until you tap elsewhere.
 
@@ -16,7 +16,7 @@ Time-on-time handicap against us. Enter each boat's TCF (default 1.000; saved on
 
 Velocity vectors with the chosen Up at the top. Each hull points the way that boat is moving; distance from the centre is speed. The centre is zero speed (Absolute) or our boat (Relative: their velocity minus ours). Comet tails join successive reports over the period, thick = now. Tap a boat to draw its true velocity vectors from the centre.
 
-## Geo
+## Chart
 
 Boats on the water, rotated so Up is at the top; the ringed WPT is the waypoint. Each boat's tail covers the period; a thin line shows our whole track back to the race start, and the selected boat's too (needs a start time). Drag to pan, pinch or wheel to zoom (in Relative mode this switches to Absolute). Relative centres on us and fits all shown boats. Fit reframes. The Course box shows the course from the Course tab, whatever Up is. When our true wind is known, the Wind box shows the wind ladder: rungs across the wind, one through us, labelled in nm toward the wind (+ = upwind; with Up = Downwind, + = downwind), about 12 across the view. With Up = Upwind or Downwind the rungs are level. OSM and Sea basemaps need internet; White works offline.
 

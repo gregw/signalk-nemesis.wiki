@@ -104,7 +104,17 @@ it connects, then `--live` carries on in real time. Line times and the time and 
 of RMC, GGA, GLL and ZDA are shifted to the present, and each sentence goes behind a tag
 block with its shifted time (`\c:<epoch ms>*hh\`): the server stamps sentences without a
 time (AIS, VTG, HDG, wind) on arrival, so without it the whole history would land at about
-now. `--no-tags` sends the sentences as recorded. `--tcp-port` changes the port. Nothing
+now. `--no-tags` sends the sentences as recorded. `--tcp-port` changes the port.
+
+`--real` sends the log at its recorded times instead, all at once (up to `--at`, by default
+its end), for looking back over a past race or exporting a review page. The tag blocks keep
+the dates: the parser dates GGA and GLL from the tag time when there is one
+(nmea0183-signalk `dist/lib/timestampFromTimeOfDay.js`). For a race more than a few days
+old, raise the plugin's **Ignore a start time older than this** (default 96 h) and **Track
+history kept** (120 h, counted from now) on the test server, and the **Full resolution
+window** (6 h) to cover the race, or our older track is kept only every 2 minutes. Checked
+with the 2026 Cabbage Tree log: 1.36 million sentences, our track and 150 AIS boats on
+their recorded dates. Nothing
 goes over the WebSocket, so security does not matter. As with the race feed, only play it
 into a test server: it becomes our own position.
 

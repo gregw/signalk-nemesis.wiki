@@ -123,7 +123,7 @@ The course is set on the webapp's Course tab (decided 2026-10-20) and kept by th
   - It owes us (`TCF_boat > TCF_us`): `dt = E x (TCF_boat / TCF_us - 1)`, `Should = + VMG_us x dt` (it must be ahead).
   - We owe it (`TCF_boat < TCF_us`): `dt = E x (TCF_us / TCF_boat - 1)`, `Should = - VMG_boat x dt` (it may be behind).
   - VMG is VMC to the waypoint in use, smoothed over `tcfVmgSeconds` (default 600) at the boat's report time. Unknown or not positive: Should is not shown.
-- **Actual** is the lead toward Up (3.3). **Net = Actual - Should**; positive means they are beating us on handicap. Sort the TCF list by Net.
+- **Actual** is the lead along the course (3.3), whatever Up is: the TCF tab always works toward the course from Setup, Course, each boat's own next mark then the later marks, for both Actual and Should's VMC (decided 2026-12-06). **Net = Actual - Should**; positive means they are beating us on handicap. Sort the TCF list by Net.
 - Worked values for tests: E = 6 h, TCF_us = 1.000, TCF_boat = 1.100, our VMG 6 kn: Should = +3.6 nm. TCF_us = 1.100, TCF_boat = 1.000, its VMG 8 kn: Should = -4.8 nm.
 - Caveat: Should is toward the waypoint. It is only strictly comparable with Actual when Up = Waypoint.
 

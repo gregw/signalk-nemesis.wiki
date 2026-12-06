@@ -133,7 +133,7 @@ The course is set on the webapp's Course tab (decided 2026-10-20) and kept by th
 - Each boat's velocity vector is drawn in the chosen frame, the origin zero velocity. (A Relative view with us at the origin went with the Mode menu, decided 2026-12-06.)
 - Each report over the period window is a hull, fading with its **age** (by timestamp, not by index), so irregular AIS cadence renders correctly. The comet tails joining them went (decided 2026-12-07: they added nothing).
 - TCF box: each boat's velocity x TCF_us / TCF_boat, as the Chart's TCF box scales its SOG/COG lines, so distance from the origin compares on corrected time; ours is unchanged (decided 2026-12-07).
-- Wind box (our smoothed TWD known): a wind ladder, rungs across the wind at the ring step, the one through the origin solid, labelled in kn made good toward the wind (+ = upwind; with Up = Downwind, + = downwind). Boats on one rung are making equal VMG to windward (decided 2026-12-07).
+- Wind box (on by default; our smoothed TWD known): a wind ladder, rungs across the wind at the ring step, the one through the origin solid, labelled in kn made good toward the wind (+ = upwind; with Up = Downwind, + = downwind). Boats on one rung are making equal VMG to windward (decided 2026-12-07).
 - When a boat is selected, its true velocity vectors (origin to each hull icon) are drawn as dashed shafts.
 - Auto-fit: the origin plus all shown boats, with a 10% margin.
 

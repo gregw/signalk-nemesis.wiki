@@ -175,7 +175,7 @@ Plain JS with no framework, built for phones and tablets first.
   - Strip charts put the newest point on the left, taper with age, and draw a dot plus the value above the latest point.
   - Each chart is centred on its own data, but every chart in a column shares one window height, shown in the column header.
   - Limit chart ranges (Setup, Data, on by default, decided 2026-12-06): lead (Boats) and Net (TCF) columns at most 5 nm high per 60 minutes of period, VMG and SOG at most 10 kn; a chart whose data spans more is centred on its latest value and clipped. A bad report then cannot flatten every chart in the column.
-- **Vectors tab:** see 3.7. Boat-hull icons point along velocity; ours is the special dark hull.
+- **Vectors tab:** see 3.7. Boat-hull icons point along velocity; ours is the special dark hull. With another boat selected only it and we are drawn, ours at its report times (decided 2026-12-06).
 - **TCF tab:** a TCF entry box per boat (its next mark under the name), then DTF (along the course to its last mark), Should over Actual, and Net (Net coloured); sorted by Net, or by any heading.
 - **Chart tab** (was Geo):
   - Web Mercator, rotated to Up, with the waypoint marker. Basemaps are White, OSM, and Sea (Esri Ocean base plus the OpenSeaMap seamark overlay), picked from a selector (decided 2026-12-06, in place of three buttons, to save width).

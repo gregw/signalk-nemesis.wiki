@@ -18,7 +18,7 @@ A boat that has finished shows 'finished' in place of its next mark. Its distanc
 
 ## Vectors
 
-Velocity vectors with the chosen Up at the top. Each hull points the way that boat is moving; distance from the centre is speed. The centre is zero speed. Comet tails join successive reports over the period, thick = now; untick Tails to see only the hulls. Boats are drawn see-through so overlapping ones show. Tap a boat to draw its true velocity vectors from the centre.
+Velocity vectors with the chosen Up at the top. Each hull points the way that boat is moving; distance from the centre is speed. The centre is zero speed. Comet tails join successive reports over the period, thick = now; untick Tails to see only the hulls. Boats are drawn see-through so overlapping ones show. Tap a boat to draw its true velocity vectors from the centre. While another boat is selected only it and we are drawn, and our hulls only at its report times (our state at each), so the two compare like for like; tap empty space, or us, to see every boat again.
 
 ## Chart
 

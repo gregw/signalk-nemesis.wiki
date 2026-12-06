@@ -38,7 +38,7 @@ When a race is picked, its IRC TCFs are set from the results on every boat still
 
 'Export review page' saves one HTML file to send to someone, such as the crew or a protest committee. It holds the race from an hour before the start to the time shown on the button (now, or the race time chosen with Time), with your Show, Up, sort and chart settings. With a CYCA race picked, every CYCA boat's whole track is read from the tracker first, which can take a minute. Boats are kept at one report per 30 seconds, our track at one per 5 seconds.
 
-The page opens in any browser with no server and no network (map tiles aside). It opens on the Chart, framing the whole course and our whole track (Fit goes back to framing the boats). It says 'review' and the export time in place of 'live', and has no Setup tab. Time works as usual, with 'End' in place of 'Live'. Show, Up, the sorts and nemesis marks can be changed, but only until the page is closed. TCFs can be seen but not changed. Up = Waypoint uses the waypoint at the time of the export.
+The page opens in any browser with no server and no network (map tiles aside). It opens on the Chart, framing the whole course and our whole track (Fit goes back to framing the boats). It says 'review' and the export time in place of 'live', and in place of the Setup tab has an About tab (ⓘ) alone. Time works as usual, with 'End' in place of 'Live'. Show, Up, the sorts and nemesis marks can be changed, but only until the page is closed. TCFs can be seen but not changed. Up = Waypoint uses the waypoint at the time of the export.
 
 ## Setup: About
 

@@ -91,8 +91,12 @@ Add the connection once (admin UI **Server > Data Connections > Add**: input typ
 source TCP client, host 127.0.0.1, port 10111), then:
 
 ```text
-node test/sim/live-feed.js --log0183 <log file or folder> --at 2026-12-05T06:00+11:00 --live
+node test/sim/live-feed.js --log0183 <log file or folder> --at 2026-12-05T06:00+11:00 \
+  --start 2026-12-04T17:05+11:00 --live
 ```
+
+`--start` is the race's recorded start (here the 2026 Cabbage Tree race); the replayed start
+to set on the TCF tab is printed, as for the recorded races.
 
 `--at` is the recorded time that becomes now (or `--hours N` after the log's first sentence;
 by default its start). The history up to then is sent as fast as the server takes it once

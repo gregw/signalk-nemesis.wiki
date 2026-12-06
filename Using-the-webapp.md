@@ -26,7 +26,7 @@ The race start (signalk-racer's, else the CYCA race's, unless set here: a date a
 
 ## Setup: CYCA
 
-The CYCA race tracker, for boats beyond AIS range (it needs internet). Pick the race at the top: races we are entered in say so. Positions come every 10 minutes. Below, link each CYCA boat to its AIS boat so the two show as one; the plugin suggests AIS boats that were in the same place at the same times over the last hour (a highlighted button is a clear match). Links are kept for the next race; Unlink if one is wrong. 'No AIS' quiets a boat for this race. The ⚙ tab and CYCA have a dot while a CYCA boat has a likely AIS match not yet linked.
+The CYCA race tracker, for boats beyond AIS range (it needs internet). Pick the race at the top: races we are entered in say so. Positions come every 10 minutes. Below, link each CYCA boat to its AIS boat so the two show as one; the plugin suggests AIS boats that were in the same place at the same times over the latest hour both were heard, so it works for a race looked at afterwards too (a highlighted button is a clear match). Links are kept for the next race; Unlink if one is wrong. 'No AIS' quiets a boat for this race. The ⚙ tab and CYCA have a dot while a CYCA boat has a likely AIS match not yet linked.
 
 The feed's live positions include only boats still racing, so a race followed from part way through, or looked at after it ended, has gaps or no tracker data at all. 'Load the whole race' reads every boat's track from the start (one fetch per boat, about 2 MB for a 70 boat fleet); press it again any time, only new fixes are added. Nothing is read this way unless you press it, apart from 'Export review page', which reads the whole race itself.
 

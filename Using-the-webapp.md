@@ -14,7 +14,7 @@ Time-on-time handicap against us. Enter each boat's TCF (default 1.000; saved on
 
 ## Vectors
 
-Velocity vectors with the chosen Up at the top. Each hull points the way that boat is moving; distance from the centre is speed. The centre is zero speed. Comet tails join successive reports over the period, thick = now. Tap a boat to draw its true velocity vectors from the centre.
+Velocity vectors with the chosen Up at the top. Each hull points the way that boat is moving; distance from the centre is speed. The centre is zero speed. Comet tails join successive reports over the period, thick = now; untick Tails to see only the hulls. Boats are drawn see-through so overlapping ones show. Tap a boat to draw its true velocity vectors from the centre.
 
 ## Chart
 

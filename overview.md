@@ -178,6 +178,7 @@ Plain JS with no framework, built for phones and tablets first.
 - **Chart tab** (was Geo):
   - Web Mercator, rotated to Up, with the waypoint marker. Basemaps are White, OSM, and Sea (Esri Ocean base plus the OpenSeaMap seamark overlay).
   - Overlays, each behind a tick box that is on by default and remembered per screen (decided 2026-10-21): **Course**, the Course tab's marks joined by a dashed line, whatever Up is (with Up = Course our next mark is the strong one; unticked, Up = Course still shows that mark); **Wind**, the wind ladder (3.1). A box is greyed out when there is no course or no TWD.
+  - SOG/COG lines (decided 2026-12-06): from each current hull along its COG, for SOG x the period. A **TCF** tick box (off by default, remembered) scales each by our TCF / its TCF, the speed comparable with ours on corrected time (corrected time = elapsed x TCF, so SOG / TCF compares; times our TCF for our scale).
   - Pan with one finger or the mouse; zoom with pinch or the wheel.
   - Tapping a boat selects it; tapping water clears the selection.
 - **Selection:** tapping a boat shows a compact popup with a close button that keeps the highlight. Any other tap clears the highlight.

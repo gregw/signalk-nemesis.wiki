@@ -12,7 +12,9 @@ The plugin's REST endpoints and PUT handlers, what it reads from Signal K, and w
 - **PUT handlers (write, need read/write access):** `navigation.racing.nemesis.setNemesis`
   `{id, nemesis}`, `.setTcf` `{id, tcf}` (id `self` is our boat), `.setStartTime`
   `{startTime: RFC 3339 | null}`, `.setCycaRace` `{raceId | null}`, `.setCycaLink`
-  `{name: CYCA boat name, mmsi | null}`, `.setCycaNoAis` `{entryId, noAis}`, `.setCourse`
+  `{name: CYCA boat name, mmsi | null}`, `.setCycaNoAis` `{entryId, noAis}`, `.loadCycaRace`
+  `true` (read every CYCA boat's track from the start; answers at once, progress in
+  `/cyca` `tracks`), `.setCourse`
   `{marks: [{name, waypointId?, lat?, lon?}]}` or `{routeId}`. As REST: `PUT /signalk/v1/api/vessels/self/navigation/racing/nemesis/setTcf`
   with body `{"value": {...}}`.
 - **Consumed:** other vessels' AIS position, COG, SOG and name; our position, COG, SOG,

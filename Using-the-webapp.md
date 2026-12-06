@@ -16,7 +16,7 @@ Velocity vectors with the chosen Up at the top. Each hull points the way that bo
 
 ## Geo
 
-Boats on the water, rotated so Up is at the top; the ringed WPT is the waypoint. Drag to pan, pinch or wheel to zoom (in Relative mode this switches to Absolute). Relative centres on us and fits all shown boats. Fit reframes. The Course box shows the course from the Course tab, whatever Up is. When our true wind is known, the Wind box shows the wind ladder: rungs across the wind, one through us, labelled in nm toward the wind (+ = upwind; with Up = Downwind, + = downwind), about 12 across the view. With Up = Upwind or Downwind the rungs are level. OSM and Sea basemaps need internet; White works offline.
+Boats on the water, rotated so Up is at the top; the ringed WPT is the waypoint. Each boat's tail covers the period; a thin line shows our whole track back to the race start, and the selected boat's too (needs a start time). Drag to pan, pinch or wheel to zoom (in Relative mode this switches to Absolute). Relative centres on us and fits all shown boats. Fit reframes. The Course box shows the course from the Course tab, whatever Up is. When our true wind is known, the Wind box shows the wind ladder: rungs across the wind, one through us, labelled in nm toward the wind (+ = upwind; with Up = Downwind, + = downwind), about 12 across the view. With Up = Upwind or Downwind the rungs are level. OSM and Sea basemaps need internet; White works offline.
 
 ## Course
 

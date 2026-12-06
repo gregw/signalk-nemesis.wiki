@@ -1,7 +1,8 @@
 The plugin's REST endpoints and PUT handlers, what it reads from Signal K, and what it fetches from the internet.
 
 - **REST (read):** `GET /signalk/v1/api/nemesis/snapshot`, `/tracks?periodS=&toT=&sinceT=`,
-  `/user`, `/course` (the course, resolved), `/course/waypoints` and `/course/routes` (what
+  `/trails?toT=&id=` (full tracks from the race start: ours one point per thinning interval,
+  and boat `id`'s at most one a minute, as `[t, lat, lon]`; none without a start time), `/user`, `/course` (the course, resolved), `/course/waypoints` and `/course/routes` (what
   the Course tab can add), and for the CYCA tracker `/cyca` (poll state), `/cyca/races` (`?refresh=1` reads
   the feed first) and `/cyca/mapping` (also at `/plugins/signalk-nemesis/*`, which is admin
   only when security is on).

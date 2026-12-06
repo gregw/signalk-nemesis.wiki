@@ -81,12 +81,12 @@ The waypoint must come from a single `waypoint()` seam. The prototype has `waypo
 
 ### 3.2 VMG toward Up
 
-- Waypoint: VMC, the rate of change of the boat's distance to the waypoint between its own consecutive reports, positive when closing. Use the boat's own previous report, not a timeline step, and ignore gaps longer than the stale threshold. With no usable previous report (first report, or a longer gap), use that report's `SOG x cos(COG - the boat's own bearing to the waypoint)`, and ours the same way in Relative mode (decided 2026-10-16). A negative VMC usually means the boat has rounded the mark; until the whole course is known, that is left to show as it is.
+- Waypoint: VMC, the rate of change of the boat's distance to the waypoint between its own consecutive reports, positive when closing. Use the boat's own previous report, not a timeline step, and ignore gaps longer than the stale threshold. With no usable previous report (first report, or a longer gap), use that report's `SOG x cos(COG - the boat's own bearing to the waypoint)`, and ours the same way for delta VMG (decided 2026-10-16). A negative VMC usually means the boat has rounded the mark; until the whole course is known, that is left to show as it is.
 - Course: as Waypoint, toward the boat's own next mark of the course (below).
 - COG: `SOG x cos(COG_boat - COG_us)`, with our COG taken at their report time.
 - North: `SOG x cos(COG)`.
 - Upwind: `SOG x cos(COG - TWD)`, with our smoothed TWD at their report time. Downwind: the same toward `TWD + 180`.
-- Relative mode shows the boat's VMG minus ours at the same time.
+- Delta VMG (the Boats VMG heading; the Mode menu until 2026-12-06) shows the boat's VMG minus ours at the same time.
 
 ### 3.3 Lead toward Up (+ = they are ahead)
 
@@ -129,7 +129,7 @@ The course is set on the webapp's Course tab (decided 2026-10-20) and kept by th
 
 ### 3.7 Vector plot
 
-- Each boat's velocity vector is drawn in the chosen frame: in Absolute mode the origin is zero velocity; in Relative mode the origin is us (their velocity minus ours, so current and leeway cancel).
+- Each boat's velocity vector is drawn in the chosen frame, the origin zero velocity. (A Relative view with us at the origin went with the Mode menu, decided 2026-12-06.)
 - Comet tails join successive reports over the period window. Their width and opacity taper with the **age of each segment's endpoints** (by timestamp, not by index), so irregular AIS cadence renders correctly.
 - When a boat is selected, its true velocity vectors (origin to each hull icon) are drawn as dashed shafts, which shows that the tail is not the velocity.
 - Auto-fit: the origin plus all shown boats and tails, with a 10% margin.
@@ -166,7 +166,7 @@ The course is set on the webapp's Course tab (decided 2026-10-20) and kept by th
 
 Plain JS with no framework, built for phones and tablets first.
 
-- **Top bar (decided 2026-12-06):** the title, with a ? link to the wiki, and the Time button on one line; Show, Up and Mode as unlabelled dropdowns below (one line on a wide screen). The Time popup opens at the top of the page with race time (slider, ‹ Live ›) and Period. Tabs: Boats, TCF, Vectors, Chart (named Geo until 2026-12-06), and a gear for Setup (Course, CYCA, Data: Stale after, Clear history, Clear all TCFs, Export review page; About: version and links). The selected boat is kept across tabs.
+- **Top bar (decided 2026-12-06):** the title, with a ? link to the wiki, and the Time button on one line; Show and Up as unlabelled dropdowns below (the Absolute/Relative Mode menu removed 2026-12-06; delta VMG moved to the Boats VMG heading) (one line on a wide screen). The Time popup opens at the top of the page with race time (slider, ‹ Live ›) and Period. Tabs: Boats, TCF, Vectors, Chart (named Geo until 2026-12-06), and a gear for Setup (Course, CYCA, Data: Stale after, Clear history, Clear all TCFs, Export review page; About: version and links). The selected boat is kept across tabs.
 - **Tabs, in this order:** Boats, TCF, Vectors, Chart (TCF moved second, decided 2026-10-15). The app opens on Boats.
 - **Boats tab:**
   - Sort by tapping a heading: Boat cycles name, SOG, COG and range, then reversed; VMG; Lead. Tapping a strip chart widens its column, then doubles the row height, then goes back.
@@ -178,7 +178,7 @@ Plain JS with no framework, built for phones and tablets first.
 - **Chart tab** (was Geo):
   - Web Mercator, rotated to Up, with the waypoint marker. Basemaps are White, OSM, and Sea (Esri Ocean base plus the OpenSeaMap seamark overlay).
   - Overlays, each behind a tick box that is on by default and remembered per screen (decided 2026-10-21): **Course**, the Course tab's marks joined by a dashed line, whatever Up is (with Up = Course our next mark is the strong one; unticked, Up = Course still shows that mark); **Wind**, the wind ladder (3.1). A box is greyed out when there is no course or no TWD.
-  - Pan with one finger or the mouse; zoom with pinch or the wheel. A gesture in Relative mode switches to Absolute.
+  - Pan with one finger or the mouse; zoom with pinch or the wheel.
   - Tapping a boat selects it; tapping water clears the selection.
 - **Selection:** tapping a boat shows a compact popup with a close button that keeps the highlight. Any other tap clears the highlight.
 

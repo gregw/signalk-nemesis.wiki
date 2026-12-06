@@ -1,12 +1,12 @@
 How to use the Nemesis Delta webapp, tab by tab. The **?** beside the title links here.
 
-Across the top: the **time** button (live or looking back, and the period the charts cover; it opens a popup at the top of the page, × closes it), then **Show** (which boats appear on every tab), **Up** (what the charts measure toward: ↑ Waypoint, Course, COG, North, Upwind or Downwind) and **Mode** (Absolute, or Relative to us). Boats, TCF, Vectors and Chart are for racing; the ⚙ tab, Setup, holds Course, CYCA, Data and About, set up before the race.
+Across the top: the **time** button (live or looking back, and the period the charts cover; it opens a popup at the top of the page, × closes it), then **Show** (which boats appear on every tab), **Up** (what the charts measure toward: ↑ Waypoint, Course, COG, North, Upwind or Downwind). Boats, TCF, Vectors and Chart are for racing; the ⚙ tab, Setup, holds Course, CYCA, Data and About, set up before the race.
 
 A boat tapped on any tab stays selected (highlighted) on every tab until you tap elsewhere.
 
 ## Boats
 
-Tap a boat's icon to mark or unmark it as a nemesis. Tap a name for details. Tap a heading to sort: Boat steps through name, SOG, COG and range (shown under the name, with the next mark when Up = Course), then each reversed; VMG and Lead sort by that column, tap again to reverse. A triangle marks the sort. Tap a strip chart to show its column full width, again for rows twice as tall, again to go back. 'Show' picks which boats appear on every view: Nemeses, Sailing, All, AIS in range (an AIS report within the 'Stale after' time; a tracker fix does not count) or None (just us). Each row has two strip charts over the period, newest on the right: VMG toward Up, and lead toward Up (how far ahead of us they are; + = they are ahead). In Relative mode VMG is theirs minus ours, so + = they are faster. Every chart in a column shares one height, shown under the column title, but each is centred on its own data.
+Tap a boat's icon to mark or unmark it as a nemesis. Tap a name for details. Tap a heading to sort: Boat steps through name, SOG, COG and range (shown under the name, with the next mark when Up = Course), then each reversed; VMG and Lead sort by that column, tap again to reverse. A triangle marks the sort. Tap a strip chart to show its column full width, again for rows twice as tall, again to go back. 'Show' picks which boats appear on every view: Nemeses, Sailing, All, AIS in range (an AIS report within the 'Stale after' time; a tracker fix does not count) or None (just us). Each row has two strip charts over the period, newest on the right: VMG toward Up, and lead toward Up (how far ahead of us they are; + = they are ahead). Tapping the VMG heading steps through VMG best first, VMG reversed, delta VMG (theirs minus ours, so + = they are faster) best first, and reversed. Delta VMG stays while sorting by another column; only sorting by VMG again goes back to VMG. Every chart in a column shares one height, shown under the column title, but each is centred on its own data.
 
 ## TCF
 
@@ -14,11 +14,11 @@ Time-on-time handicap against us. Enter each boat's TCF (default 1.000; saved on
 
 ## Vectors
 
-Velocity vectors with the chosen Up at the top. Each hull points the way that boat is moving; distance from the centre is speed. The centre is zero speed (Absolute) or our boat (Relative: their velocity minus ours). Comet tails join successive reports over the period, thick = now. Tap a boat to draw its true velocity vectors from the centre.
+Velocity vectors with the chosen Up at the top. Each hull points the way that boat is moving; distance from the centre is speed. The centre is zero speed. Comet tails join successive reports over the period, thick = now. Tap a boat to draw its true velocity vectors from the centre.
 
 ## Chart
 
-Boats on the water, rotated so Up is at the top; the ringed WPT is the waypoint. Each boat's tail covers the period; a thin line shows our whole track back to the race start, and the selected boat's too (needs a start time). Drag to pan, pinch or wheel to zoom (in Relative mode this switches to Absolute). Relative centres on us and fits all shown boats. Fit reframes. The Course box shows the course from the Course tab, whatever Up is. When our true wind is known, the Wind box shows the wind ladder: rungs across the wind, one through us, labelled in nm toward the wind (+ = upwind; with Up = Downwind, + = downwind), about 12 across the view. With Up = Upwind or Downwind the rungs are level. OSM and Sea basemaps need internet; White works offline.
+Boats on the water, rotated so Up is at the top; the ringed WPT is the waypoint. Each boat's tail covers the period; a thin line shows our whole track back to the race start, and the selected boat's too (needs a start time). Drag to pan, pinch or wheel to zoom; it follows us until then. Fit reframes, and follows us again. The Course box shows the course from the Course tab, whatever Up is. When our true wind is known, the Wind box shows the wind ladder: rungs across the wind, one through us, labelled in nm toward the wind (+ = upwind; with Up = Downwind, + = downwind), about 12 across the view. With Up = Upwind or Downwind the rungs are level. OSM and Sea basemaps need internet; White works offline.
 
 ## Setup: Course
 
@@ -34,9 +34,9 @@ When a race is picked, its IRC TCFs are set from the results on every boat still
 
 'Stale after': a boat is greyed and its lines are broken only when its latest report is older than this; shorter gaps (missed AIS reports) are bridged. 'Clear history' forgets every boat's track and ours, here and on the server (names, nemeses, TCFs and links are kept). 'Clear all TCFs' sets every TCF back to 1.000, ours too. Both ask first.
 
-'Export review page' saves one HTML file to send to someone, such as the crew or a protest committee. It holds the race from an hour before the start to the time shown on the button (now, or the race time chosen with Time), with your Show, Up, Mode, sort and chart settings. With a CYCA race picked, every CYCA boat's whole track is read from the tracker first, which can take a minute. Boats are kept at one report per 30 seconds, our track at one per 5 seconds.
+'Export review page' saves one HTML file to send to someone, such as the crew or a protest committee. It holds the race from an hour before the start to the time shown on the button (now, or the race time chosen with Time), with your Show, Up, sort and chart settings. With a CYCA race picked, every CYCA boat's whole track is read from the tracker first, which can take a minute. Boats are kept at one report per 30 seconds, our track at one per 5 seconds.
 
-The page opens in any browser with no server and no network (map tiles aside). It says 'review' and the export time in place of 'live', and has no Setup tab. Time works as usual, with 'End' in place of 'Live'. Show, Up, Mode, the sorts and nemesis marks can be changed, but only until the page is closed. TCFs can be seen but not changed. Up = Waypoint uses the waypoint at the time of the export.
+The page opens in any browser with no server and no network (map tiles aside). It says 'review' and the export time in place of 'live', and has no Setup tab. Time works as usual, with 'End' in place of 'Live'. Show, Up, the sorts and nemesis marks can be changed, but only until the page is closed. TCFs can be seen but not changed. Up = Waypoint uses the waypoint at the time of the export.
 
 ## Setup: About
 

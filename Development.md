@@ -72,8 +72,9 @@ node test/sim/live-feed.js --url ws://127.0.0.1:3399 --hours 6 --live
 
 `--hours 6` puts "now" 6 hours into the race; that history is sent at once, then `--live`
 keeps sending in real time (Ctrl-C stops it). It sends the boat names, our own position, a made-up true wind direction (the recording has none)
-and the finish as an NMEA RMB next waypoint, but no start time: set one on Setup, Course
-(**Now**, or a date and time) or run signalk-racer alongside.
+and the finish as an NMEA RMB next waypoint, but no start time. It prints the replayed start
+(`race start to set on Setup, Course ...`, local time and UTC): enter that on Setup, Course,
+or run signalk-racer alongside.
 
 With security on, add `--user <name>` (a user with read/write or admin permission). It
 prompts for the password, logs in and sends with that token; the password can also be piped
@@ -95,8 +96,9 @@ node test/sim/live-feed.js --log0183 <log file or folder> --at 2026-12-05T06:00+
   --start 2026-12-04T17:05+11:00 --live
 ```
 
-`--start` is the race's recorded start (here the 2026 Cabbage Tree race); the replayed start
-to set on Setup, Course is printed, as for the recorded races.
+`--start` is the race's recorded start (here the 2026 Cabbage Tree race); the start to set on
+Setup, Course is printed (moved with the log, or as recorded with `--real`). A log does not
+say when the race started, so without `--start` it prints how to give it.
 
 `--at` is the recorded time that becomes now (or `--hours N` after the log's first sentence;
 by default its start). The history up to then is sent as fast as the server takes it once

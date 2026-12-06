@@ -1,6 +1,6 @@
 How to use the Nemesis Delta webapp, tab by tab. The **?** beside the title links here.
 
-Across the top: the **time** button (live or looking back, and the period the charts cover; it opens a popup at the top of the page, × closes it), then **Show** (which boats appear on every tab), **Up** (what the charts measure toward: ↑ Waypoint, Course, COG, North, Upwind or Downwind). Boats, TCF, Vectors and Chart are for racing; the ⚙ tab, Setup, holds Course, CYCA, Data and About, set up before the race.
+Across the top: the **time** button (the local time shown, live or looking back, and the period the charts cover; the popup also shows the race time since the start; it opens a popup at the top of the page, × closes it), then **Show** (which boats appear on every tab), **Up** (what the charts measure toward: ↑ Waypoint, Course, COG, North, Upwind or Downwind). Boats, TCF, Vectors and Chart are for racing; the ⚙ tab, Setup, holds Course, CYCA, Data and About, set up before the race.
 
 A boat tapped on any tab stays selected (highlighted) on every tab until you tap elsewhere.
 

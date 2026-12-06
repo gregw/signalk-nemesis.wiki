@@ -178,7 +178,8 @@ Plain JS with no framework, built for phones and tablets first.
 - **Vectors tab:** see 3.7. Boat-hull icons point along velocity; ours is the special dark hull.
 - **TCF tab:** a TCF entry box per boat (its next mark under the name), then DTF (along the course to its last mark), Should over Actual, and Net (Net coloured); sorted by Net, or by any heading.
 - **Chart tab** (was Geo):
-  - Web Mercator, rotated to Up, with the waypoint marker. Basemaps are White, OSM, and Sea (Esri Ocean base plus the OpenSeaMap seamark overlay).
+  - Web Mercator, rotated to Up, with the waypoint marker. Basemaps are White, OSM, and Sea (Esri Ocean base plus the OpenSeaMap seamark overlay), picked from a selector (decided 2026-12-06, in place of three buttons, to save width).
+  - The tick boxes are in a popup under a **View** button (decided 2026-12-06): Course, Wind, COG indicator (each boat's SOG/COG line ahead, on by default), TCF (correcting those lines; greyed out without them) and Names (each other boat's name beside its hull, haloed, upright whatever the rotation; off by default, as 70 names clutter). A tap outside closes it.
   - Overlays, each behind a tick box that is on by default and remembered per screen (decided 2026-10-21): **Course**, the Course tab's marks joined by a dashed line, whatever Up is (with Up = Course our next mark is the strong one; unticked, Up = Course still shows that mark); **Wind**, the wind ladder (3.1). A box is greyed out when there is no course or no TWD.
   - SOG/COG lines (decided 2026-12-06): from each current hull along its COG, for SOG x the period. A **TCF** tick box (off by default, remembered) scales each by our TCF / its TCF, the speed comparable with ours on corrected time (corrected time = elapsed x TCF, so SOG / TCF compares; times our TCF for our scale).
   - Pan with one finger or the mouse; zoom with pinch or the wheel.

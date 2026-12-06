@@ -114,7 +114,8 @@ old, raise the plugin's **Ignore a start time older than this** (default 96 h) a
 history kept** (120 h, counted from now) on the test server, and the **Full resolution
 window** (6 h) to cover the race, or our older track is kept only every 2 minutes. Checked
 with the 2026 Cabbage Tree log: 1.36 million sentences, our track and 150 AIS boats on
-their recorded dates. Nothing
+their recorded dates. To make a review page of the race, choose the finish time with Time
+and use Setup, Data, Export review page. Nothing
 goes over the WebSocket, so security does not matter. As with the race feed, only play it
 into a test server: it becomes our own position.
 

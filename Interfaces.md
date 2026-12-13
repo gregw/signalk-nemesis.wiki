@@ -5,7 +5,7 @@ The plugin's REST endpoints and PUT handlers, what it reads from Signal K, and w
   and boat `id`'s at most one a minute, as `[t, lat, lon]`; none without a start time),
   `/export?toT=&prefs=&cyca=` (a review page: one HTML file with the webapp and the data
   from an hour before the start to `toT` baked in; with a CYCA race picked it first reads
-  every CYCA boat's track from the start, unless `cyca=0`; one at a time), `/user`, `/course` (the course, resolved), `/course/waypoints` and `/course/routes` (what
+  every CYCA boat's track from the start, unless `cyca=0` or `exclude` names `cyca`; `exclude`: sources of tracked boats to leave out, comma separated, `ais` and `cyca`, else 400; one at a time), `/export/sources` (the sources an export would hold, `{sources: [{id, label, boats}]}`, for its dialog), `/user`, `/course` (the course, resolved), `/course/waypoints` and `/course/routes` (what
   the Course tab can add), and for the CYCA tracker `/cyca` (poll state), `/cyca/races` (`?refresh=1` reads
   the feed first) and `/cyca/mapping` (also at `/plugins/signalk-nemesis/*`, which is admin
   only when security is on).

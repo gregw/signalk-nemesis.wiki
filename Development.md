@@ -121,6 +121,31 @@ and use Setup, Data, Export review page. Nothing
 goes over the WebSocket, so security does not matter. As with the race feed, only play it
 into a test server: it becomes our own position.
 
+### Tracker boats as the 2.0 importer would publish them
+
+`test/sim/tracker-feed.js` is an experiment for 2.0 (`Plan-v2.md`), to see how other
+plugins and apps show race tracker boats. It plays the raw log as `--log0183` does (AIS and
+our own instruments over TCP) and, over the WebSocket, the CYCA tracker fixes the plugin
+journalled on board, under the contexts of Plan-v2.md 6.3: a boat linked to an MMSI in the
+race's `cyca-state.json` under that MMSI, a boat marked No AIS under
+`vessels.urn:mrn:signalk:uuid:<uuid>` (fixed by its name), with `$source`
+`signalk-race-tracker.cyca`. Unlinked boats and our own entry are left out, unless
+`--unlinked uuid` puts unlinked boats under uuid contexts too; `--no-ais A,B` marks boats No
+AIS. Each boat's latest fix up to now goes in at the start (`--history` sends them all), then
+fixes follow live, `--lag` seconds (default 60) after their 10 minute slot.
+
+```text
+node test/sim/tracker-feed.js --log0183 <log folder> \
+  --journal <boat settings dir>/plugin-config-data/signalk-nemesis \
+  --at 2026-12-05T06:00+11:00 --start 2026-12-04T17:00+11:00 --unlinked uuid --live --user admin
+```
+
+Checked on signalk-server 2.38.0 with the 2026 Cabbage Tree race (CYCA race 196): 68 tracker
+boats, 52 linked. A linked boat's position then has two sources, `<connection>.AI` and
+`signalk-race-tracker.cyca`, and without source priorities the top level value is whichever
+arrived last, not the newest. The server marks a uuid tracker boat
+`sensors.ais.status: unconfirmed` (from `sk-ais-status`).
+
 ## 4. Edit, reload, repeat
 
 - Changes under `public/` (the webapp) need only a browser reload with cache bypass

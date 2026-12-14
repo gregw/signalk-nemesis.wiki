@@ -131,8 +131,12 @@ race's `cyca-state.json` under that MMSI, a boat marked No AIS under
 `vessels.urn:mrn:signalk:uuid:<uuid>` (fixed by its name), with `$source`
 `signalk-race-tracker.cyca`. Unlinked boats and our own entry are left out, unless
 `--unlinked uuid` puts unlinked boats under uuid contexts too; `--no-ais A,B` marks boats No
-AIS. Each boat's latest fix up to now goes in at the start (`--history` sends them all), then
-fixes follow live, `--lag` seconds (default 60) after their 10 minute slot.
+AIS. Each boat's latest fix up to now goes in once the log's history is sent (`--history`
+sends them all), then fixes follow live, `--lag` seconds (default 60) after their 10 minute
+slot. As in Plan-v2.md 6.3, a linked boat's fix is held back unless its fix time is more than
+`--gap` seconds (default 180) after the boat's latest AIS position, and the name goes in only
+when the boat has none, or one that differs by more than case and spacing. Both are decided
+from the server's state, read over REST before each fix.
 
 ```text
 node test/sim/tracker-feed.js --log0183 <log folder> \
@@ -141,9 +145,10 @@ node test/sim/tracker-feed.js --log0183 <log folder> \
 ```
 
 Checked on signalk-server 2.38.0 with the 2026 Cabbage Tree race (CYCA race 196): 68 tracker
-boats, 52 linked. A linked boat's position then has two sources, `<connection>.AI` and
+boats, 52 linked. Before the gap rule, a linked boat's position had two sources, `<connection>.AI` and
 `signalk-race-tracker.cyca`, and without source priorities the top level value is whichever
-arrived last, not the newest. The server marks a uuid tracker boat
+arrived last, not the newest. With it, at 06:00 29 of the 52 latest fixes were held back
+behind AIS, and AIS names such as `CALIBRE 12` were kept. The server marks a uuid tracker boat
 `sensors.ais.status: unconfirmed` (from `sk-ais-status`).
 
 ## 4. Edit, reload, repeat

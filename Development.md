@@ -93,12 +93,26 @@ source TCP client, host 127.0.0.1, port 10111), then:
 
 ```text
 node test/sim/live-feed.js --log0183 <log file or folder> --at 2026-12-05T06:00+11:00 \
-  --start 2026-12-04T17:05+11:00 --live
+  --start 2026-12-04T17:00+11:00 --live
 ```
 
 `--start` is the race's recorded start (here the 2026 Cabbage Tree race); the start to set on
 Setup, Course is printed (moved with the log, or as recorded with `--real`). A log does not
 say when the race started, so without `--start` it prints how to give it.
+
+To have the CYCA tab offer the race as well, add the plugin data dir the boat kept
+(`--journal`) and a recorded race file to write (`--tracker-file`, named
+`recorded-race-<key>.json` in the plugin's data dir). The CYCA fixes it journalled are
+written there, shifted to the log's clock; the race and its start come from the journal's
+`cyca-races.json`, so `--start` is not needed. Pick the race on the CYCA tab (refresh the
+race list). For the 2026 Cabbage Tree race, the first 7 hours fast, then real time:
+
+```text
+node test/sim/live-feed.js --log0183 logs/sk-logs-kanreki-2026-12-05-09-31 \
+  --journal logs/sk-logs-kanreki-2026-12-05-09-31/plugin-config-data/signalk-nemesis \
+  --tracker-file /var/lib/signalk/plugin-config-data/signalk-nemesis/recorded-race-cabbage.json \
+  --at 2026-12-05T00:00+11:00 --live
+```
 
 `--at` is the recorded time that becomes now (or `--hours N` after the log's first sentence;
 by default its start). The history up to then is sent as fast as the server takes it once

@@ -100,6 +100,11 @@ node test/sim/live-feed.js --log0183 <log file or folder> --at 2026-12-05T06:00+
 Setup, Course is printed (moved with the log, or as recorded with `--real`). A log does not
 say when the race started, so without `--start` it prints how to give it.
 
+The 2026 Cabbage Tree race was the first BWPS race with divisional starts: Division 1 at
+17:00 and Division 2 at 17:05. The CYCA race list gives the race one start, 17:00, and the
+plugin has one start per race; that is close enough for its analysis, so divisions are not
+told apart (yet).
+
 To have the CYCA tab offer the race as well, add the plugin data dir the boat kept
 (`--journal`) and a recorded race file to write (`--tracker-file`, named
 `recorded-race-<key>.json` in the plugin's data dir). The CYCA fixes it journalled are

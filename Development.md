@@ -110,7 +110,7 @@ To have the CYCA tab offer the race as well, add the plugin data dir the boat ke
 `recorded-race-<key>.json` in the plugin's data dir). The CYCA fixes it journalled are
 written there, shifted to the log's clock; the race and its start come from the journal's
 `cyca-races.json`, so `--start` is not needed. Pick the race on the CYCA tab (refresh the
-race list). For the 2026 Cabbage Tree race, the first 7 hours fast, then real time:
+race list). Each run rewrites the file with new times; the plugin then drops the tracker fixes it holds from the earlier run (tracks, our own track and the journal) and polls the new run's afresh. AIS and our own instruments from an earlier run stay: press Clear history once the new run has started. For the 2026 Cabbage Tree race, the first 7 hours fast, then real time:
 
 ```text
 node test/sim/live-feed.js --log0183 logs/sk-logs-kanreki-2026-12-05-09-31 \

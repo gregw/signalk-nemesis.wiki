@@ -110,7 +110,7 @@ The course is set on the webapp's Course tab (decided 2026-10-20) and kept by th
 ### 3.5 Nemesis list
 
 - There is a single list: the boats we care about. It is the only per-boat selection.
-- What is displayed is a separate filter, **Show**: Nemeses (default), All, AIS in range (an AIS report within `STALE_MIN`; a tracker fix does not count; renamed 2026-10-22), Div (our division), or None (just us). Our own boat is always shown.
+- What is displayed is a separate filter, **Show**: Nemeses (default), All, AIS in range (an AIS report within `STALE_MIN`; a tracker fix does not count; renamed 2026-10-22), Div <n>, one per division of the picked CYCA race's IRC results (decided 2026-12-17: every division, not only ours; read once per race from the results' divisionName and kept in `cyca-divisions.json`), or None (just us). Our own boat is always shown.
 - Show **Sailing** (decided 2026-10-16, after a busy harbour): nemesis and configured boats always; others when in range, moving at least 0.5 kn at the view time, and not of a known non sailing AIS ship type. Data model path `design.aisShipType`, value `{id, name}`; only 36 Sailing is kept (37 Pleasure is hidden unless nemesis or configured), and a boat with no type yet counts as sailing (Class B static data comes only every few minutes).
 - Persist the list server-side in plugin config or the data dir, keyed by MMSI with the name as fallback, so it survives restarts and new races.
 

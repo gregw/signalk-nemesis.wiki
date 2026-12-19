@@ -1,7 +1,7 @@
 The plugin's REST endpoints and PUT handlers, what it reads from Signal K, and what it fetches from the internet.
 
-- **REST (read):** `GET /signalk/v1/api/nemesis/snapshot` (`?radar=1`: this webapp is showing
-  radar images; `?sat=product,west,south,east,north,degPerPx`: it is showing that satellite product over that view, degrees;
+- **REST (read):** `GET /signalk/v1/api/nemesis/snapshot` (`?radar=<km>`: this webapp is showing
+  radar images at that range, 64, 128, 256 or 512 (`1` is 128); `?sat=product,west,south,east,north,degPerPx`: it is showing that satellite product over that view, degrees;
   `?at=<epoch ms>`: the time the Chart shows when moved back, for the radar and satellite
   images held from then), `/tracks?periodS=&toT=&sinceT=`,
   `/trails?toT=&id=` (full tracks from the race start: ours one point per thinning interval,
@@ -24,7 +24,7 @@ The plugin's REST endpoints and PUT handlers, what it reads from Signal K, and w
   `true` (read every CYCA boat's track from the start; answers at once, progress in
   `/cyca` `tracks`), `.setCourse`
   `{marks: [{name, waypointId?, lat?, lon?}]}` or `{routeId}`, `.setRadar`
-  `{sites: [radar id], at most 8, rangeKm: 64 | 128 | 256 | 512}` (`{sites: []}` stops
+  `{sites: [radar id], at most 8}` (`{sites: []}` stops
   fetching). As REST: `PUT /signalk/v1/api/vessels/self/navigation/racing/nemesis/setTcf`
   with body `{"value": {...}}`.
 - **Consumed:** other vessels' AIS position, COG, SOG and name; our position, COG, SOG,
@@ -38,8 +38,9 @@ The plugin's REST endpoints and PUT handlers, what it reads from Signal K, and w
   Meteorology's anonymous FTP service, `ftp://ftp.bom.gov.au`: the radar list and coverage
   (`/anon/home/adfd/spatial/IDR00006.dbf` and `.shp`, about 1.7 MB, once) and each ticked
   radar's newest image (`/anon/gen/radar/IDR<id><range>.T.<time>.png`, about 5 KB) about every
-  5 minutes, only while a webapp shows them: `GET /snapshot?radar=1` says one does, and holds
-  for 2 minutes. The snapshot's `radar` gives the picks and the images held.
+  5 minutes, only while a webapp shows them: `GET /snapshot?radar=<km>` says one does, at
+  which range, and holds for 2 minutes; each range shown is fetched. The snapshot's `radar`
+  gives the picks and, per radar and range, the images held near the time shown.
 - **Fetched (only while a webapp shows View, Satellite):** from the same FTP service, the
   picked product's newest frame (`/anon/gen/gms/<product>.<time>.tif`), looked for every 3
   minutes: its first 16 KB (the GeoTIFF directories), then only the tiles the views named by

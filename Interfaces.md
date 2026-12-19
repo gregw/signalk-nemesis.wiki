@@ -1,7 +1,7 @@
 The plugin's REST endpoints and PUT handlers, what it reads from Signal K, and what it fetches from the internet.
 
 - **REST (read):** `GET /signalk/v1/api/nemesis/snapshot` (`?radar=1`: this webapp is showing
-  radar images; `?sat=west,south,east,north,degPerPx`: it is showing satellite over that view, degrees;
+  radar images; `?sat=product,west,south,east,north,degPerPx`: it is showing that satellite product over that view, degrees;
   `?at=<epoch ms>`: the time the Chart shows when moved back, for the radar and satellite
   images held from then), `/tracks?periodS=&toT=&sinceT=`,
   `/trails?toT=&id=` (full tracks from the race start: ours one point per thinning interval,
@@ -25,7 +25,7 @@ The plugin's REST endpoints and PUT handlers, what it reads from Signal K, and w
   `/cyca` `tracks`), `.setCourse`
   `{marks: [{name, waypointId?, lat?, lon?}]}` or `{routeId}`, `.setRadar`
   `{sites: [radar id], at most 8, rangeKm: 64 | 128 | 256 | 512}` (`{sites: []}` stops
-  fetching), `.setSatellite` `{product: IDE00431 | IDE00433 | IDE00432 | IDE00436}`. As REST: `PUT /signalk/v1/api/vessels/self/navigation/racing/nemesis/setTcf`
+  fetching). As REST: `PUT /signalk/v1/api/vessels/self/navigation/racing/nemesis/setTcf`
   with body `{"value": {...}}`.
 - **Consumed:** other vessels' AIS position, COG, SOG and name; our position, COG, SOG,
   heading; our true wind direction (`environment.wind.directionTrue`, for Upwind and Downwind); the Course API and waypoint/route resources; NMEA next point
@@ -44,8 +44,8 @@ The plugin's REST endpoints and PUT handlers, what it reads from Signal K, and w
   picked product's newest frame (`/anon/gen/gms/<product>.<time>.tif`), looked for every 3
   minutes: its first 16 KB (the GeoTIFF directories), then only the tiles the views named by
   `GET /snapshot?sat=...` need (FTP REST and a cut-short RETR; about 7 KB each, at most 12 a
-  view), held for 2 minutes after the last ask. The snapshot's `satellite` gives the frame
-  and its tiles held.
+  view), held for 2 minutes after the last ask. The snapshot's `satellite` gives, for each
+  product, the frame held for the time shown (`?at=`, else now) and its tiles.
 - **Published to the data model:** nothing yet.
 
 All values are SI on the wire (radians, m/s, metres, epoch ms); the webapp converts to

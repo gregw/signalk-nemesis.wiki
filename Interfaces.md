@@ -7,7 +7,10 @@ The plugin's REST endpoints and PUT handlers, what it reads from Signal K, and w
   from an hour before the start to `toT` baked in; with a CYCA race picked it first reads
   every CYCA boat's track from the start, unless `cyca=0` or `exclude` names `cyca`; `exclude`: sources of tracked boats to leave out, comma separated, `ais` and `cyca`, else 400; one at a time), `/export/sources` (the sources an export would hold, `{sources: [{id, label, boats}]}`, for its dialog), `/user`, `/course` (the course, resolved), `/course/waypoints` and `/course/routes` (what
   the Course tab can add), and for the CYCA tracker `/cyca` (poll state), `/cyca/races` (`?refresh=1` reads
-  the feed first) and `/cyca/mapping` (also at `/plugins/signalk-nemesis/*`, which is admin
+  the feed first) and `/cyca/mapping`, and for the weather radar `/radar` (the Bureau's
+  radar list, the picks with their coverage, and the fetching state; the list is read from
+  the Bureau the first time it is asked for and again with `?refresh=1`; `?wait=1` answers
+  once that read is done) and `/radar/img?f=<frame file>` (a held radar image, PNG) (also at `/plugins/signalk-nemesis/*`, which is admin
   only when security is on).
 - **PUT handlers (write, need read/write access):** `navigation.racing.nemesis.setNemesis`
   `{id, nemesis}`, `.setTcf` `{id, tcf}` (id `self` is our boat), `.setStartTime`
@@ -15,7 +18,9 @@ The plugin's REST endpoints and PUT handlers, what it reads from Signal K, and w
   `{name: CYCA boat name, mmsi | null}`, `.setCycaNoAis` `{entryId, noAis}`, `.loadCycaRace`
   `true` (read every CYCA boat's track from the start; answers at once, progress in
   `/cyca` `tracks`), `.setCourse`
-  `{marks: [{name, waypointId?, lat?, lon?}]}` or `{routeId}`. As REST: `PUT /signalk/v1/api/vessels/self/navigation/racing/nemesis/setTcf`
+  `{marks: [{name, waypointId?, lat?, lon?}]}` or `{routeId}`, `.setRadar`
+  `{sites: [radar id], at most 8, rangeKm: 64 | 128 | 256 | 512}` (`{sites: []}` stops
+  fetching). As REST: `PUT /signalk/v1/api/vessels/self/navigation/racing/nemesis/setTcf`
   with body `{"value": {...}}`.
 - **Consumed:** other vessels' AIS position, COG, SOG and name; our position, COG, SOG,
   heading; our true wind direction (`environment.wind.directionTrue`, for Upwind and Downwind); the Course API and waypoint/route resources; NMEA next point
@@ -24,6 +29,11 @@ The plugin's REST endpoints and PUT handlers, what it reads from Signal K, and w
 - **Fetched (only with a CYCA race picked):** `https://feeds.cycaracing.com/v2/...`, the
   race list when the CYCA tab asks for it, the race's fleet every 10 minutes while it runs,
   and a nemesis boat's track when its history has a gap.
+- **Fetched (only with a radar ticked on Setup, Radar, or that tab opened):** the Bureau of
+  Meteorology's anonymous FTP service, `ftp://ftp.bom.gov.au`: the radar list and coverage
+  (`/anon/home/adfd/spatial/IDR00006.dbf` and `.shp`, about 1.7 MB, once) and each ticked
+  radar's newest image (`/anon/gen/radar/IDR<id><range>.T.<time>.png`, about 5 KB) about every
+  5 minutes. The snapshot's `radar` gives the picks and the images held.
 - **Published to the data model:** nothing yet.
 
 All values are SI on the wire (radians, m/s, metres, epoch ms); the webapp converts to

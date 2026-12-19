@@ -1,6 +1,7 @@
 The plugin's REST endpoints and PUT handlers, what it reads from Signal K, and what it fetches from the internet.
 
-- **REST (read):** `GET /signalk/v1/api/nemesis/snapshot`, `/tracks?periodS=&toT=&sinceT=`,
+- **REST (read):** `GET /signalk/v1/api/nemesis/snapshot` (`?radar=1`: this webapp is showing
+  radar images), `/tracks?periodS=&toT=&sinceT=`,
   `/trails?toT=&id=` (full tracks from the race start: ours one point per thinning interval,
   and boat `id`'s at most one a minute, as `[t, lat, lon]`; none without a start time),
   `/export?toT=&prefs=&cyca=` (a review page: one HTML file with the webapp and the data
@@ -33,7 +34,8 @@ The plugin's REST endpoints and PUT handlers, what it reads from Signal K, and w
   Meteorology's anonymous FTP service, `ftp://ftp.bom.gov.au`: the radar list and coverage
   (`/anon/home/adfd/spatial/IDR00006.dbf` and `.shp`, about 1.7 MB, once) and each ticked
   radar's newest image (`/anon/gen/radar/IDR<id><range>.T.<time>.png`, about 5 KB) about every
-  5 minutes. The snapshot's `radar` gives the picks and the images held.
+  5 minutes, only while a webapp shows them: `GET /snapshot?radar=1` says one does, and holds
+  for 2 minutes. The snapshot's `radar` gives the picks and the images held.
 - **Published to the data model:** nothing yet.
 
 All values are SI on the wire (radians, m/s, metres, epoch ms); the webapp converts to

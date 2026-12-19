@@ -1,7 +1,7 @@
 The plugin's REST endpoints and PUT handlers, what it reads from Signal K, and what it fetches from the internet.
 
 - **REST (read):** `GET /signalk/v1/api/nemesis/snapshot` (`?radar=1`: this webapp is showing
-  radar images), `/tracks?periodS=&toT=&sinceT=`,
+  radar images; `?sat=west,south,east,north,degPerPx`: it is showing satellite over that view, degrees), `/tracks?periodS=&toT=&sinceT=`,
   `/trails?toT=&id=` (full tracks from the race start: ours one point per thinning interval,
   and boat `id`'s at most one a minute, as `[t, lat, lon]`; none without a start time),
   `/export?toT=&prefs=&cyca=` (a review page: one HTML file with the webapp and the data
@@ -11,7 +11,9 @@ The plugin's REST endpoints and PUT handlers, what it reads from Signal K, and w
   the feed first) and `/cyca/mapping`, and for the weather radar `/radar` (the Bureau's
   radar list, the picks with their coverage, and the fetching state; the list is read from
   the Bureau the first time it is asked for and again with `?refresh=1`; `?wait=1` answers
-  once that read is done) and `/radar/img?f=<frame file>` (a held radar image, PNG) (also at `/plugins/signalk-nemesis/*`, which is admin
+  once that read is done) and `/radar/img?f=<frame file>` (a held radar image, PNG), and for satellite `/satellite` (the
+  products, the one picked, the newest frame held with its grid and tiles, and the fetching
+  state) and `/satellite/img?f=<tile file>` (a held tile, JPEG) (also at `/plugins/signalk-nemesis/*`, which is admin
   only when security is on).
 - **PUT handlers (write, need read/write access):** `navigation.racing.nemesis.setNemesis`
   `{id, nemesis}`, `.setTcf` `{id, tcf}` (id `self` is our boat), `.setStartTime`
@@ -21,7 +23,7 @@ The plugin's REST endpoints and PUT handlers, what it reads from Signal K, and w
   `/cyca` `tracks`), `.setCourse`
   `{marks: [{name, waypointId?, lat?, lon?}]}` or `{routeId}`, `.setRadar`
   `{sites: [radar id], at most 8, rangeKm: 64 | 128 | 256 | 512}` (`{sites: []}` stops
-  fetching). As REST: `PUT /signalk/v1/api/vessels/self/navigation/racing/nemesis/setTcf`
+  fetching), `.setSatellite` `{product: IDE00431 | IDE00433 | IDE00432 | IDE00436}`. As REST: `PUT /signalk/v1/api/vessels/self/navigation/racing/nemesis/setTcf`
   with body `{"value": {...}}`.
 - **Consumed:** other vessels' AIS position, COG, SOG and name; our position, COG, SOG,
   heading; our true wind direction (`environment.wind.directionTrue`, for Upwind and Downwind); the Course API and waypoint/route resources; NMEA next point
@@ -30,12 +32,18 @@ The plugin's REST endpoints and PUT handlers, what it reads from Signal K, and w
 - **Fetched (only with a CYCA race picked):** `https://feeds.cycaracing.com/v2/...`, the
   race list when the CYCA tab asks for it, the race's fleet every 10 minutes while it runs,
   and a nemesis boat's track when its history has a gap.
-- **Fetched (only with a radar ticked on Setup, Radar, or that tab opened):** the Bureau of
+- **Fetched (only with a radar ticked on Setup, Weather, or that tab opened):** the Bureau of
   Meteorology's anonymous FTP service, `ftp://ftp.bom.gov.au`: the radar list and coverage
   (`/anon/home/adfd/spatial/IDR00006.dbf` and `.shp`, about 1.7 MB, once) and each ticked
   radar's newest image (`/anon/gen/radar/IDR<id><range>.T.<time>.png`, about 5 KB) about every
   5 minutes, only while a webapp shows them: `GET /snapshot?radar=1` says one does, and holds
   for 2 minutes. The snapshot's `radar` gives the picks and the images held.
+- **Fetched (only while a webapp shows View, Satellite):** from the same FTP service, the
+  picked product's newest frame (`/anon/gen/gms/<product>.<time>.tif`), looked for every 3
+  minutes: its first 16 KB (the GeoTIFF directories), then only the tiles the views named by
+  `GET /snapshot?sat=...` need (FTP REST and a cut-short RETR; about 7 KB each, at most 12 a
+  view), held for 2 minutes after the last ask. The snapshot's `satellite` gives the frame
+  and its tiles held.
 - **Published to the data model:** nothing yet.
 
 All values are SI on the wire (radians, m/s, metres, epoch ms); the webapp converts to

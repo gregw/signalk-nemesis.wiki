@@ -1,7 +1,9 @@
 The plugin's REST endpoints and PUT handlers, what it reads from Signal K, and what it fetches from the internet.
 
 - **REST (read):** `GET /signalk/v1/api/nemesis/snapshot` (`?radar=1`: this webapp is showing
-  radar images; `?sat=west,south,east,north,degPerPx`: it is showing satellite over that view, degrees), `/tracks?periodS=&toT=&sinceT=`,
+  radar images; `?sat=west,south,east,north,degPerPx`: it is showing satellite over that view, degrees;
+  `?at=<epoch ms>`: the time the Chart shows when moved back, for the radar and satellite
+  images held from then), `/tracks?periodS=&toT=&sinceT=`,
   `/trails?toT=&id=` (full tracks from the race start: ours one point per thinning interval,
   and boat `id`'s at most one a minute, as `[t, lat, lon]`; none without a start time),
   `/export?toT=&prefs=&cyca=` (a review page: one HTML file with the webapp and the data

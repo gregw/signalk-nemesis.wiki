@@ -224,6 +224,7 @@ The first browser run on a machine needs `npm install` in the checkout and
 ```text
 npm run icon                   # the icon, public/assets/signalk-nemesis*.{svg,png}
 node tools/readme-shots.js 6   # the README screenshots, docs/screenshots/, 6 hours into the race
+node tools/halo-examples.js    # the halo pictures in Using-the-webapp, wiki/images/halo-*.svg (a test checks they are current)
 ```
 
 Both render in headless Chromium, so they need Playwright installed as for the browser tests.
